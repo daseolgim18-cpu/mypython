@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로그램 요구사항 명세서</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .spec-card { border-left: 4px solid #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-50 py-10 px-5">
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 p-8 text-white">
+            <h1 class="text-3xl font-bold mb-2">📝 프로그램 요구사항 명세서 (PRD)</h1>
+            <p class="opacity-90">카페 일일 매출 정산 시스템 (Daily Cafe Sales Reporter)</p>
+        </div>
+
+        <div class="p-8 space-y-8">
+            <!-- Project Overview -->
+            <section>
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <span class="bg-blue-100 text-blue-600 p-1 rounded mr-2">1</span>
+                    프로그램 개요
+                </h2>
+                <p class="text-gray-600 leading-relaxed pl-8">
+                    본 프로그램은 텍스트 형태의 비정형 주문 데이터를 파이썬의 문자열 처리 및 자료구조(리스트, 딕셔너리) 문법을 활용하여 분석하고, 가변 매개변수 함수를 통해 매출을 산출한 뒤 최종 보고서를 파일로 출력하는 것을 목적으로 합니다.
+                </p>
+            </section>
+
+            <!-- Detailed Functions -->
+            <section>
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <span class="bg-blue-100 text-blue-600 p-1 rounded mr-2">2</span>
+                    상세 기능 요구사항
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-8">
+                    <div class="spec-card bg-gray-50 p-4 rounded-r">
+                        <h3 class="font-bold text-blue-700 mb-2">실행 구조 및 진입점</h3>
+                        <p class="text-sm text-gray-600">
+                            <code class="bg-gray-200 px-1 rounded text-red-600">if __name__ == "__main__":</code> 조건문을 사용하여 스크립트가 직접 실행될 때만 메인 로직이 작동하도록 제어해야 합니다.
+                        </p>
+                    </div>
+                    <div class="spec-card bg-gray-50 p-4 rounded-r">
+                        <h3 class="font-bold text-blue-700 mb-2">데이터 파싱 및 구조화</h3>
+                        <p class="text-sm text-gray-600">
+                            문자열 주문 데이터를 <code class="bg-gray-200 px-1 rounded">split()</code>으로 분리하고, 메뉴명과 가격을 매핑한 딕셔너리를 구축하여 관리합니다.
+                        </p>
+                    </div>
+                    <div class="spec-card bg-gray-50 p-4 rounded-r">
+                        <h3 class="font-bold text-blue-700 mb-2">동적 매출 계산</h3>
+                        <p class="text-sm text-gray-600">
+                            가변 매개변수(<code class="bg-gray-200 px-1 rounded">*args</code>)를 사용하는 함수를 정의하여 다양한 주문 수량에 유연하게 대응합니다.
+                        </p>
+                    </div>
+                    <div class="spec-card bg-gray-50 p-4 rounded-r">
+                        <h3 class="font-bold text-blue-700 mb-2">파일 출력 및 안전 관리</h3>
+                        <p class="text-sm text-gray-600">
+                            <code class="bg-gray-200 px-1 rounded">with</code> 문을 사용하여 파일 자원을 안전하게 관리하며, f-string 포매팅을 적용한 보고서를 생성합니다.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Specification Table -->
+            <section>
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <span class="bg-blue-100 text-blue-600 p-1 rounded mr-2">3</span>
+                    기술 스택 및 문법 명세
+                </h2>
+                <div class="overflow-x-auto pl-8">
+                    <table class="min-w-full bg-white border border-gray-200">
+                        <thead class="bg-gray-100 text-gray-700">
+                            <tr>
+                                <th class="py-3 px-4 border-b text-left text-sm">항목</th>
+                                <th class="py-3 px-4 border-b text-left text-sm">사용 문법/함수</th>
+                                <th class="py-3 px-4 border-b text-left text-sm">비고</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-600 text-sm">
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium text-gray-900">시작점 제어</td>
+                                <td class="py-2 px-4 border-b">if __name__ == "__main__":</td>
+                                <td class="py-2 px-4 border-b text-blue-600">최상위 실행 환경 보장</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium text-gray-900">문자열 처리</td>
+                                <td class="py-2 px-4 border-b">split(), join(), len()</td>
+                                <td class="py-2 px-4 border-b">PDF 04(1), 02(1) 기반</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium text-gray-900">데이터 저장</td>
+                                <td class="py-2 px-4 border-b">List (append), Dictionary</td>
+                                <td class="py-2 px-4 border-b">PDF 02(2), 02(3) 기반</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium text-gray-900">연산 로직</td>
+                                <td class="py-2 px-4 border-b">def, *args (가변 인자)</td>
+                                <td class="py-2 px-4 border-b">PDF 04(1) 기반</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b font-medium text-gray-900">파일 처리</td>
+                                <td class="py-2 px-4 border-b">with open(..., 'w')</td>
+                                <td class="py-2 px-4 border-b">PDF 04(2) 기반</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Output Preview -->
+            <section class="bg-blue-50 p-6 rounded-lg border border-blue-100">
+                <h2 class="text-lg font-bold text-blue-800 mb-3">📄 출력 결과물 예시 (daily_report.txt)</h2>
+                <pre class="bg-gray-800 text-green-400 p-4 rounded text-sm overflow-x-auto">
+--- 일일 매출 보고서 ---
+총 주문 건수: 4건
+총 매출액: 14500원
+----------------------
+판매된 메뉴: 아메리카노, 카페라떼, 카페라떼, 카푸치노</pre>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        
+    </div>
+</body>
+</html>
